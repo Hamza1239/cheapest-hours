@@ -16,7 +16,8 @@ const berlinDate = (offsetDays: number) =>
 async function load() {
   status.value = 'loading'
   try {
-    const res = await fetch(`/api/prices?bzn=DE-LU&start=${berlinDate(0)}&end=${berlinDate(1)}`)
+    // Tomorrow's prices appear around 13:00, so never reuse a cached response.
+    const res = await fetch(`/api/prices?bzn=DE-LU&start=${berlinDate(0)}&end=${berlinDate(1)}`, { cache: 'no-store' })
     if (!res.ok) throw new Error(String(res.status))
     const data: { unix_seconds: number[]; price: (number | null)[] } = await res.json()
     const all = data.unix_seconds
