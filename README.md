@@ -1,5 +1,7 @@
 # Cheapest Hours
 
+![Cheapest Hours: a 3-hour run planned on German day-ahead prices](screenshot.png)
+
 Picks the cheapest time to run a factory machine from the German day-ahead electricity prices.
 Enter the machine's power and run time; it finds the cheapest window (or the cheapest separate
 slots, if the run can be split) and shows the saving against the average price and the worst window.
